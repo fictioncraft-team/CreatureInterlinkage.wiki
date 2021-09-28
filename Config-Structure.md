@@ -29,4 +29,57 @@ Inside `args` is where you put all your effect arguments. Eg: E_Itemstack (gives
 ***
 
 * **Example**
+
 Okay now, let's look at an example.
+
+```javascript
+{
+  "configurations": {
+    "left_click": [
+    ],
+    "right_click": [
+      {
+        "conditions": [
+          {
+            "itemRequired": {
+              "amount": 1,
+              "nbt": "",
+              "name": "minecraft:diamond_sword",
+              "isTag": false,
+              "type": "Item"
+            },
+            "handType": "DEFAULT",
+            "cooldownMatters": true,
+            "argumentType": "C_ItemStack"
+          }
+        ],
+        "args": [
+          {
+            "argumentType": "E_ItemStack",
+            "item": {
+              "name": "minecraft:iron_ingot",
+              "amount": 1,
+              "nbt": "",
+              "isTag": false
+            },
+            "chance": 10,
+            "dropToGround": true
+          },
+          {
+            "argumentType": "E_Hurt",
+            "isPlayer": true,
+            "damage": 10,
+            "byPassAmour": false,
+            "countPlayerKill": false
+          }
+        ],
+        "target": {
+          "name": "minecraft:zombie",
+          "isTag": false,
+          "type": "Entity"
+        }
+      }
+    ]
+  }
+}
+```
